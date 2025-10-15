@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - INVICTUS RESTAURANT</title>
+    <meta name="description" content="Explore the visual journey of INVICTUS RESTAURANT through our gallery featuring exquisite dishes, elegant ambiance, and memorable moments.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-dark: #2C2C2C;
+            --secondary-warm: #C4704A;
+            --accent-gold: #D4A574;
+            --neutral-warm: #FAFAFA;
+            --text-rich: #1A1A1A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-warm);
+            color: var(--text-rich);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(44, 44, 44, 0.5), rgba(44, 44, 44, 0.7)), url('resources/interior-2.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--secondary-warm), var(--accent-gold));
+            color: white;
+        }
+        
+        .gallery-item {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        
+        .lightbox {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-bold text-gray-800">INVICTUS</h1>
+                    <span class="ml-2 text-sm text-gray-600">RESTAURANT</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="home.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="menu.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Menu</a>
+                        <a href="reservation.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Reservations</a>
+                        <a href="gallery.html" class="text-gray-800 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors active">Gallery</a>
+                        <a href="contact.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-800 hover:text-orange-600 p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="home.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">About</a>
+                <a href="menu.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Menu</a>
+                <a href="reservation.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Reservations</a>
+                <a href="gallery.html" class="block px-3 py-2 text-gray-800 font-medium">Gallery</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-96 flex items-center justify-center relative pt-16">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-6">
+                Visual Feast
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Experience the artistry and ambiance of INVICTUS through our lens
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Filter Section -->
+    <section class="py-12 bg-white sticky top-16 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn gallery-filter active px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="all">
+                    All Images
+                </button>
+                <button class="filter-btn gallery-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="food">
+                    Food & Drinks
+                </button>
+                <button class="filter-btn gallery-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="interior">
+                    Interior
+                </button>
+                <button class="filter-btn gallery-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="team">
+                    Team
+                </button>
+                <button class="filter-btn gallery-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="events">
+                    Events
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="gallery-grid" class="masonry-grid">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+            
+            <!-- No Results Message -->
+            <div id="no-images" class="hidden text-center py-12">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <h3 class="text-2xl font-bold text-gray-600 mb-2">No images found</h3>
+                <p class="text-gray-500">Try selecting a different category</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photography Services Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Professional Photography
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our gallery showcases the work of talented photographers who capture the essence of INVICTUS
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Food Photography</h3>
+                    <p class="text-gray-600">Capturing the artistry and beauty of our culinary creations</p>
+                </div>
+                
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Interior Design</h3>
+                    <p class="text-gray-600">Showcasing our elegant Mediterranean-inspired dining spaces</p>
+                </div>
+                
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Event Photography</h3>
+                    <p class="text-gray-600">Documenting special moments and celebrations at our restaurant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-orange-500 to-yellow-500">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+                    Ready to Experience INVICTUS?
+                </h2>
+                <p class="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
+                    Book your table today and create your own memorable moments at our restaurant
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="reservation.html" class="bg-white text-orange-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        Reserve Your Table
+                    </a>
+                    <a href="menu.html" class="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        View Our Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4">INVICTUS</h3>
+                    <p class="text-gray-400 mb-4">
+                        Mediterranean excellence in the heart of Sousse. 
+                        Experience culinary artistry at its finest.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-orange-400 transition-colors">About Us</a></li>
+                        <li><a href="menu.html" class="text-gray-400 hover:text-orange-400 transition-colors">Menu</a></li>
+                        <li><a href="reservation.html" class="text-gray-400 hover:text-orange-400 transition-colors">Reservations</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-orange-400 transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>VJ38+MC3 Khezama zone touristique</li>
+                        <li>Av. 14 Janvier, Sousse</li>
+                        <li>Phone: +216 73 224 779</li>
+                        <li>Email: info@invictus-restaurant.com</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Monday - Sunday</li>
+                        <li>8:00 AM - 11:30 PM</li>
+                        <li class="text-orange-400">Open Daily</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 INVICTUS RESTAURANT. All rights reserved. | Designed with ❤️ in Sousse</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script>
+        // Gallery data
+        const galleryImages = [
+            {
+                src: 'resources/food-seabass.jpg',
+                category: 'food',
+                caption: 'Grilled Mediterranean Sea Bass',
+                description: 'Our signature dish featuring fresh sea bass with seasonal vegetables'
+            },
+            {
+                src: 'resources/food-pasta.jpg',
+                category: 'food',
+                caption: 'Handmade Tagliatelle',
+                description: 'Fresh pasta with sun-dried tomatoes and basil pesto'
+            },
+            {
+                src: 'resources/food-dessert.jpg',
+                category: 'food',
+                caption: 'Signature Tiramisu',
+                description: 'Classic Italian dessert with our Mediterranean twist'
+            },
+            {
+                src: 'resources/interior-1.jpg',
+                category: 'interior',
+                caption: 'Main Dining Room',
+                description: 'Elegant dining space with Mediterranean ambiance'
+            },
+            {
+                src: 'resources/interior-2.jpg',
+                category: 'interior',
+                caption: 'Intimate Corner Seating',
+                description: 'Cozy seating area perfect for romantic dinners'
+            },
+            {
+                src: 'resources/chef-portrait.jpg',
+                category: 'team',
+                caption: 'Chef Karim M\'halla',
+                description: 'Executive Chef and Owner of INVICTUS RESTAURANT'
+            },
+            {
+                src: 'resources/hero-bg.jpg',
+                category: 'interior',
+                caption: 'Restaurant Ambiance',
+                description: 'The warm and inviting atmosphere of INVICTUS'
+            },
+            // Additional generated images for variety
+            {
+                src: 'resources/food-seabass.jpg',
+                category: 'events',
+                caption: 'Wine Tasting Event',
+                description: 'Monthly wine tasting featuring Mediterranean selections'
+            },
+            {
+                src: 'resources/food-pasta.jpg',
+                category: 'events',
+                caption: 'Cooking Class',
+                description: 'Chef Karim teaching pasta making techniques'
+            },
+            {
+                src: 'resources/interior-1.jpg',
+                category: 'team',
+                caption: 'Kitchen Team',
+                description: 'Our talented kitchen staff at work'
+            }
+        ];
+        
+        let currentLightboxIndex = 0;
+        let filteredImages = [...galleryImages];
+        
+        // Initialize gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGallery(galleryImages);
+            initializeFilters();
+        });
+        
+        function renderGallery(images) {
+            const galleryGrid = document.getElementById('gallery-grid');
+            const noImagesMessage = document.getElementById('no-images');
+            
+            if (images.length === 0) {
+                galleryGrid.innerHTML = '';
+                noImagesMessage.classList.remove('hidden');
+                return;
+            }
+            
+            noImagesMessage.classList.add('hidden');
+            
+            galleryGrid.innerHTML = images.map((image, index) => `
+                <div class="masonry-item gallery-item" data-category="${image.category}" onclick="openLightbox(${index})">
+                    <div class="relative overflow-hidden rounded-2xl cursor-pointer group">
+                        <img src="${image.src}" alt="${image.caption}" class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-gray-800">${image.caption}</h3>
+                        <p class="text-sm text-gray-600">${image.description}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Animate gallery items
+            setTimeout(() => {
+                const items = document.querySelectorAll('.gallery-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('show');
+                    }, index * 100);
+                });
+            }, 100);
+        }
+        
+        function initializeFilters() {
+            const filterButtons = document.querySelectorAll('.gallery-filter');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter images
+                    const category = this.dataset.category;
+                    filterGallery(category);
+                });
+            });
+        }
+        
+        function filterGallery(category) {
+            filteredImages = category === 'all' ? galleryImages : galleryImages.filter(img => img.category === category);
+            renderGallery(filteredImages);
+        }
+        
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const image = filteredImages[index];
+            
+            const lightbox = document.createElement('div');
+            lightbox.className = 'fixed inset-0 lightbox flex items-center justify-center z-50';
+            lightbox.onclick = function(e) {
+                if (e.target === lightbox) closeLightbox();
+            };
+            
+            lightbox.innerHTML = `
+                <button class="lightbox-close" onclick="closeLightbox()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                ${currentLightboxIndex > 0 ? `
+                <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                ` : ''}
+                
+                <div class="relative">
+                    <img src="${image.src}" alt="${image.caption}" class="lightbox-content rounded-lg">
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-xl font-bold mb-1">${image.caption}</h3>
+                        <p class="text-sm opacity-90">${image.description}</p>
+                    </div>
+                </div>
+                
+                ${currentLightboxIndex < filteredImages.length - 1 ? `
+                <button class="lightbox-nav lightbox-next" onclick="nextImage()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                ` : ''}
+            `;
+            
+            document.body.appendChild(lightbox);
+            document.body.style.overflow = 'hidden';
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', handleLightboxKeyboard);
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.querySelector('.lightbox');
+            if (lightbox) {
+                lightbox.remove();
+                document.body.style.overflow = 'auto';
+                document.removeEventListener('keydown', handleLightboxKeyboard);
+            }
+        }
+        
+        function nextImage() {
+            if (currentLightboxIndex < filteredImages.length - 1) {
+                currentLightboxIndex++;
+                updateLightboxImage();
+            }
+        }
+        
+        function prevImage() {
+            if (currentLightboxIndex > 0) {
+                currentLightboxIndex--;
+                updateLightboxImage();
+            }
+        }
+        
+        function updateLightboxImage() {
+            const lightbox = document.querySelector('.lightbox');
+            const image = filteredImages[currentLightboxIndex];
+            
+            const imgElement = lightbox.querySelector('img');
+            const titleElement = lightbox.querySelector('h3');
+            const descElement = lightbox.querySelector('p');
+            
+            imgElement.src = image.src;
+            imgElement.alt = image.caption;
+            titleElement.textContent = image.caption;
+            descElement.textContent = image.description;
+            
+            // Update navigation buttons
+            const prevBtn = lightbox.querySelector('.lightbox-prev');
+            const nextBtn = lightbox.querySelector('.lightbox-next');
+            
+            if (currentLightboxIndex === 0 && prevBtn) {
+                prevBtn.remove();
+            } else if (currentLightboxIndex > 0 && !prevBtn) {
+                const newPrevBtn = document.createElement('button');
+                newPrevBtn.className = 'lightbox-nav lightbox-prev';
+                newPrevBtn.onclick = prevImage;
+                newPrevBtn.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                `;
+                lightbox.appendChild(newPrevBtn);
+            }
+            
+            if (currentLightboxIndex === filteredImages.length - 1 && nextBtn) {
+                nextBtn.remove();
+            } else if (currentLightboxIndex < filteredImages.length - 1 && !nextBtn) {
+                const newNextBtn = document.createElement('button');
+                newNextBtn.className = 'lightbox-nav lightbox-next';
+                newNextBtn.onclick = nextImage;
+                newNextBtn.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                `;
+                lightbox.appendChild(newNextBtn);
+            }
+        }
+        
+        function handleLightboxKeyboard(e) {
+            switch(e.key) {
+                case 'Escape':
+                    closeLightbox();
+                    break;
+                case 'ArrowLeft':
+                    prevImage();
+                    break;
+                case 'ArrowRight':
+                    nextImage();
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

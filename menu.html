@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - INVICTUS RESTAURANT</title>
+    <meta name="description" content="Explore our exquisite Mediterranean menu featuring Chef Karim M'halla's signature dishes, crafted with the finest local ingredients.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-dark: #2C2C2C;
+            --secondary-warm: #C4704A;
+            --accent-gold: #D4A574;
+            --neutral-warm: #FAFAFA;
+            --text-rich: #1A1A1A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-warm);
+            color: var(--text-rich);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url('resources/food-seabass.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--secondary-warm), var(--accent-gold));
+            color: white;
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .menu-item.show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+        }
+        
+        .dietary-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+        }
+        
+        .price-tag {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-bold text-gray-800">INVICTUS</h1>
+                    <span class="ml-2 text-sm text-gray-600">RESTAURANT</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="home.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="menu.html" class="text-gray-800 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors active">Menu</a>
+                        <a href="reservation.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Reservations</a>
+                        <a href="gallery.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Gallery</a>
+                        <a href="contact.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-800 hover:text-orange-600 p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="home.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">About</a>
+                <a href="menu.html" class="block px-3 py-2 text-gray-800 font-medium">Menu</a>
+                <a href="reservation.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Reservations</a>
+                <a href="gallery.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Gallery</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-96 flex items-center justify-center relative pt-16">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-6">
+                Culinary Excellence
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Discover our carefully crafted menu featuring the finest Mediterranean flavors
+            </p>
+        </div>
+    </section>
+
+    <!-- Menu Search & Filter Section -->
+    <section class="py-12 bg-white sticky top-16 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Search Bar -->
+            <div class="mb-8">
+                <div class="relative max-w-md mx-auto">
+                    <input 
+                        type="text" 
+                        id="menu-search" 
+                        placeholder="Search dishes..." 
+                        class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    >
+                    <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="filter-btn category-filter active px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="all">
+                    All Dishes
+                </button>
+                <button class="filter-btn category-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="starters">
+                    Starters
+                </button>
+                <button class="filter-btn category-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="mains">
+                    Main Courses
+                </button>
+                <button class="filter-btn category-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="desserts">
+                    Desserts
+                </button>
+                <button class="filter-btn category-filter px-6 py-3 rounded-full border border-gray-300 font-semibold" data-category="drinks">
+                    Beverages
+                </button>
+            </div>
+            
+            <!-- Dietary Filters -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <label class="flex items-center space-x-2 cursor-pointer">
+                    <input type="checkbox" class="dietary-filter rounded text-orange-600 focus:ring-orange-500" value="vegetarian">
+                    <span class="text-sm font-medium text-gray-700">Vegetarian</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                    <input type="checkbox" class="dietary-filter rounded text-orange-600 focus:ring-orange-500" value="vegan">
+                    <span class="text-sm font-medium text-gray-700">Vegan</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                    <input type="checkbox" class="dietary-filter rounded text-orange-600 focus:ring-orange-500" value="gluten-free">
+                    <span class="text-sm font-medium text-gray-700">Gluten-Free</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Grid Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+            
+            <!-- No Results Message -->
+            <div id="no-results" class="hidden text-center py-12">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <h3 class="text-2xl font-bold text-gray-600 mb-2">No dishes found</h3>
+                <p class="text-gray-500">Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Chef's Specialties
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Signature dishes that showcase the best of Mediterranean culinary artistry
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="reveal card-hover bg-gray-50 rounded-2xl overflow-hidden">
+                    <img src="resources/food-seabass.jpg" alt="Grilled Sea Bass" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Grilled Sea Bass</h3>
+                        <p class="text-gray-600 mb-4">Our signature dish featuring fresh Mediterranean sea bass with seasonal vegetables and herb oil</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">45 TND</span>
+                            <span class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">Chef's Choice</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal card-hover bg-gray-50 rounded-2xl overflow-hidden">
+                    <img src="resources/food-pasta.jpg" alt="Mediterranean Pasta" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Mediterranean Pasta</h3>
+                        <p class="text-gray-600 mb-4">Fresh handmade tagliatelle with sun-dried tomatoes, basil pesto, and aged parmesan</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">32 TND</span>
+                            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">Vegetarian</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal card-hover bg-gray-50 rounded-2xl overflow-hidden">
+                    <img src="resources/food-dessert.jpg" alt="Signature Tiramisu" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Signature Tiramisu</h3>
+                        <p class="text-gray-600 mb-4">Classic Italian dessert with our special Mediterranean twist and artisanal coffee</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">18 TND</span>
+                            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded-full">Must Try</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine Pairing Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                        Perfect Pairings
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Enhance your dining experience with our carefully curated selection of Mediterranean wines. 
+                        Our sommelier has hand-picked each bottle to complement our menu perfectly.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Tunisian Red Blend</h3>
+                                <p class="text-gray-600 text-sm">Perfect with our grilled meats and rich sauces</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Sicilian White Wine</h3>
+                                <p class="text-gray-600 text-sm">Excellent with seafood and light pasta dishes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-pink-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Sparkling Rosé</h3>
+                                <p class="text-gray-600 text-sm">Ideal with desserts and celebratory moments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <img src="resources/interior-2.jpg" alt="Wine Selection" class="rounded-2xl shadow-2xl w-full h-96 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-orange-500 to-yellow-500">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+                    Ready to Experience Our Menu?
+                </h2>
+                <p class="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
+                    Reserve your table today and embark on a culinary journey through the Mediterranean
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="reservation.html" class="bg-white text-orange-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        Book Your Table
+                    </a>
+                    <a href="contact.html" class="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4">INVICTUS</h3>
+                    <p class="text-gray-400 mb-4">
+                        Mediterranean excellence in the heart of Sousse. 
+                        Experience culinary artistry at its finest.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-orange-400 transition-colors">About Us</a></li>
+                        <li><a href="menu.html" class="text-gray-400 hover:text-orange-400 transition-colors">Menu</a></li>
+                        <li><a href="reservation.html" class="text-gray-400 hover:text-orange-400 transition-colors">Reservations</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-orange-400 transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>VJ38+MC3 Khezama zone touristique</li>
+                        <li>Av. 14 Janvier, Sousse</li>
+                        <li>Phone: +216 73 224 779</li>
+                        <li>Email: info@invictus-restaurant.com</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Monday - Sunday</li>
+                        <li>8:00 AM - 11:30 PM</li>
+                        <li class="text-orange-400">Open Daily</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 INVICTUS RESTAURANT. All rights reserved. | Designed with ❤️ in Sousse</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

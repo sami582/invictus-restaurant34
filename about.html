@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - INVICTUS RESTAURANT</title>
+    <meta name="description" content="Discover the story behind INVICTUS RESTAURANT and meet Chef Karim M'halla, the culinary artist bringing Mediterranean excellence to Sousse.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-dark: #2C2C2C;
+            --secondary-warm: #C4704A;
+            --accent-gold: #D4A574;
+            --neutral-warm: #FAFAFA;
+            --text-rich: #1A1A1A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-warm);
+            color: var(--text-rich);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(44, 44, 44, 0.5), rgba(44, 44, 44, 0.7)), url('resources/chef-portrait.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary-warm);
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, var(--secondary-warm), transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-bold text-gray-800">INVICTUS</h1>
+                    <span class="ml-2 text-sm text-gray-600">RESTAURANT</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="home.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="text-gray-800 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors active">About</a>
+                        <a href="menu.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Menu</a>
+                        <a href="reservation.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Reservations</a>
+                        <a href="gallery.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Gallery</a>
+                        <a href="contact.html" class="text-gray-600 hover:text-orange-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-800 hover:text-orange-600 p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="home.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-800 font-medium">About</a>
+                <a href="menu.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Menu</a>
+                <a href="reservation.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Reservations</a>
+                <a href="gallery.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Gallery</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-600 hover:text-orange-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6">
+                Our Story
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Discover the passion, tradition, and artistry that define INVICTUS RESTAURANT
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                        A Legacy of Excellence
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        INVICTUS RESTAURANT was born from a simple yet powerful vision: to bring the authentic 
+                        flavors of the Mediterranean to Sousse while creating an unparalleled dining experience 
+                        that celebrates both tradition and innovation.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Founded in 2016 by Chef Karim M'halla, our restaurant has quickly become a beacon of 
+                        culinary excellence in the region. The name "Invictus," meaning "unconquered" in Latin, 
+                        reflects our commitment to maintaining the highest standards in every aspect of our 
+                        operation - from ingredient selection to final presentation.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Located in the heart of Sousse's tourist zone, we've created more than just a restaurant 
+                        - we've crafted a destination where every meal becomes a memorable journey through the 
+                        rich tapestry of Mediterranean cuisine.
+                    </p>
+                </div>
+                
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="resources/interior-1.jpg" alt="Restaurant Interior" class="rounded-2xl shadow-2xl w-full h-96 object-cover">
+                        <div class="absolute -bottom-6 -left-6 bg-orange-500 text-white p-6 rounded-xl">
+                            <div class="text-3xl font-bold">8+</div>
+                            <div class="text-sm">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Our Journey
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    From humble beginnings to becoming Sousse's premier dining destination
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <div class="timeline-item reveal">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-semibold">2016</span>
+                            <h3 class="font-display text-2xl font-bold text-gray-800 ml-4">The Beginning</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Chef Karim M'halla opens INVICTUS RESTAURANT with a vision to bring authentic 
+                            Mediterranean cuisine to Sousse. Starting with just 12 tables, the restaurant 
+                            quickly gains recognition for its exceptional quality and innovative approach.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-semibold">2018</span>
+                            <h3 class="font-display text-2xl font-bold text-gray-800 ml-4">Recognition & Growth</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            After two years of consistent excellence, INVICTUS receives its first major 
+                            culinary award and expands to accommodate growing demand. The restaurant 
+                            becomes a must-visit destination for food enthusiasts visiting Sousse.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-semibold">2020</span>
+                            <h3 class="font-display text-2xl font-bold text-gray-800 ml-4">Innovation & Adaptation</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Despite global challenges, INVICTUS adapts and innovates, introducing new 
+                            safety measures while maintaining the highest culinary standards. The 
+                            restaurant launches its signature tasting menu, receiving critical acclaim.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-semibold">2024</span>
+                            <h3 class="font-display text-2xl font-bold text-gray-800 ml-4">Continued Excellence</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Today, INVICTUS stands as Sousse's premier fine dining destination, 
+                            continuing to push boundaries while staying true to our core values of 
+                            quality, authenticity, and exceptional service.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Chef Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="resources/chef-portrait.jpg" alt="Chef Karim M'halla" class="rounded-2xl shadow-2xl w-full h-96 object-cover">
+                        <div class="absolute -top-6 -right-6 bg-yellow-500 text-white p-6 rounded-xl">
+                            <div class="font-script text-2xl">Master Chef</div>
+                            <div class="text-sm">Culinary Artist</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                        Meet Chef Karim M'halla
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Chef Karim M'halla is the creative force behind INVICTUS RESTAURANT's culinary 
+                        excellence. With over 15 years of experience in Mediterranean cuisine, Chef Karim 
+                        has honed his craft in some of Europe's most prestigious kitchens.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Born and raised in Tunisia, Chef Karim developed a deep appreciation for the rich 
+                        flavors and traditions of Mediterranean cooking from an early age. His culinary 
+                        journey took him through France, Italy, and Spain, where he learned from renowned 
+                        chefs and absorbed diverse cooking techniques.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        "Cooking is not just about feeding people," Chef Karim often says. "It's about 
+                        creating memories, sharing culture, and bringing joy through every bite. At 
+                        INVICTUS, we don't just serve food - we create experiences."
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600 mb-2">15+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600 mb-2">5</div>
+                            <div class="text-gray-600">Culinary Awards</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Our Values
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    The principles that guide everything we do at INVICTUS
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="reveal card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-gray-800 mb-4">Passion for Excellence</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Every dish we create is crafted with meticulous attention to detail and a deep 
+                        passion for culinary excellence. We believe that great food has the power to 
+                        create lasting memories.
+                    </p>
+                </div>
+                
+                <div class="reveal card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-gray-800 mb-4">Local Sourcing</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We work closely with local farmers and suppliers to source the freshest, highest 
+                        quality ingredients. Supporting our local community while ensuring the best 
+                        possible flavors in every dish.
+                    </p>
+                </div>
+                
+                <div class="reveal card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-gray-800 mb-4">Exceptional Service</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our commitment to excellence extends beyond the kitchen. Every member of our team 
+                        is dedicated to providing warm, attentive service that makes every guest feel 
+                        welcome and valued.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Recognition & Awards
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our commitment to excellence has been recognized by critics and customers alike
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Best Fine Dining</h3>
+                    <p class="text-gray-600 text-sm">Tunisia Tourism Awards 2023</p>
+                </div>
+                
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Chef of the Year</h3>
+                    <p class="text-gray-600 text-sm">Mediterranean Culinary Awards 2022</p>
+                </div>
+                
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Excellence in Service</h3>
+                    <p class="text-gray-600 text-sm">Hospitality Tunisia 2021</p>
+                </div>
+                
+                <div class="reveal text-center">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Sustainable Restaurant</h3>
+                    <p class="text-gray-600 text-sm">Green Dining Awards 2020</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Meet Our Team
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    The talented individuals who bring the INVICTUS experience to life
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="reveal card-hover bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="w-24 h-24 bg-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-orange-600">KM</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Karim M'halla</h3>
+                    <p class="text-orange-600 mb-3">Executive Chef & Owner</p>
+                    <p class="text-gray-600 text-sm">Culinary visionary with 15+ years of Mediterranean expertise</p>
+                </div>
+                
+                <div class="reveal card-hover bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="w-24 h-24 bg-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-orange-600">SL</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Sonia Laroui</h3>
+                    <p class="text-orange-600 mb-3">Restaurant Manager</p>
+                    <p class="text-gray-600 text-sm">Hospitality expert ensuring every guest experience is perfect</p>
+                </div>
+                
+                <div class="reveal card-hover bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="w-24 h-24 bg-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-orange-600">AM</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Ahmed Messaoudi</h3>
+                    <p class="text-orange-600 mb-3">Sous Chef</p>
+                    <p class="text-gray-600 text-sm">Creative culinary artist specializing in Mediterranean flavors</p>
+                </div>
+                
+                <div class="reveal card-hover bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="w-24 h-24 bg-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-orange-600">NB</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-2">Nadia Benali</h3>
+                    <p class="text-orange-600 mb-3">Head Sommelier</p>
+                    <p class="text-gray-600 text-sm">Wine expert curating our exceptional Mediterranean selection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-orange-500 to-yellow-500">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+                    Experience Our Story
+                </h2>
+                <p class="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
+                    Join us for an unforgettable dining experience that celebrates the passion, 
+                    tradition, and artistry that define INVICTUS RESTAURANT.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="reservation.html" class="bg-white text-orange-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        Reserve Your Table
+                    </a>
+                    <a href="menu.html" class="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                        Explore Our Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4">INVICTUS</h3>
+                    <p class="text-gray-400 mb-4">
+                        Mediterranean excellence in the heart of Sousse. 
+                        Experience culinary artistry at its finest.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-orange-400 transition-colors">About Us</a></li>
+                        <li><a href="menu.html" class="text-gray-400 hover:text-orange-400 transition-colors">Menu</a></li>
+                        <li><a href="reservation.html" class="text-gray-400 hover:text-orange-400 transition-colors">Reservations</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-orange-400 transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>VJ38+MC3 Khezama zone touristique</li>
+                        <li>Av. 14 Janvier, Sousse</li>
+                        <li>Phone: +216 73 224 779</li>
+                        <li>Email: info@invictus-restaurant.com</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Monday - Sunday</li>
+                        <li>8:00 AM - 11:30 PM</li>
+                        <li class="text-orange-400">Open Daily</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 INVICTUS RESTAURANT. All rights reserved. | Designed with ❤️ in Sousse</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
